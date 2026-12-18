@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>index.html</title>
+</head>
+<body>
+<p><br></p>
+<p>&lt;!DOCTYPE html&gt;</p>
+<p>&lt;html lang=&quot;sv&quot;&gt;</p>
+<p>&lt;head&gt;</p>
+<p>&lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+<p>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;</p>
+<p>&lt;meta name=&quot;theme-color&quot; content=&quot;#101010&quot;&gt;</p>
+<p>&lt;meta name=&quot;description&quot; content=&quot;Stenmark Player&quot;&gt;</p>
+<p>&lt;title&gt;Stenmark Player&lt;/title&gt;</p>
+<p><br></p>
+<p>&lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.7/jsmediatags.min.js&quot;&gt;&lt;/script&gt;</p>
+<p><br></p>
+<p>&lt;style&gt;</p>
+<p>:root {</p>
+<p>  --bg: #101010;</p>
+<p>  --panel: #191919;</p>
+<p>  --panel2: #222;</p>
+<p>  --red: #b51f2b;</p>
+<p>  --red2: #e12d3c;</p>
+<p>  --text: #f5f5f5;</p>
+<p>  --muted: #aaa;</p>
+<p>  --border: #333;</p>
+<p>}</p>
+<p><br></p>
+<p>* {</p>
+<p>  box-sizing: border-box;</p>
+<p>}</p>
+<p><br></p>
+<p>body {</p>
+<p>  margin: 0;</p>
+<p>  background: var(--bg);</p>
+<p>  color: var(--text);</p>
+<p>  font-family: Arial, sans-serif;</p>
+<p>  min-height: 100vh;</p>
+<p>}</p>
+<p><br></p>
+<p>button, input {</p>
+<p>  font: inherit;</p>
+<p>}</p>
+<p><br></p>
+<p>button {</p>
+<p>  cursor: pointer;</p>
+<p>}</p>
+<p><br></p>
+<p>.app {</p>
+<p>  display: flex;</p>
+<p>  min-height: 100vh;</p>
+<p>  padding-bottom: 105px;</p>
+<p>}</p>
+<p><br></p>
+<p>/* SIDOMENY */</p>
+<p><br></p>
+<p>.sidebar {</p>
+<p>  width: 145px;</p>
+<p>  flex-shrink: 0;</p>
+<p>  background: #171717;</p>
+<p>  border-right: 1px solid var(--border);</p>
+<p>  padding: 18px 10px;</p>
+<p>}</p>
+<p><br></p>
+<p>.logo {</p>
+<p>  color: var(--red2);</p>
+<p>  font-size: 19px;</p>
+<p>  font-weight: bold;</p>
+<p>  line-height: 1.2;</p>
+<p>  margin: 5px 5px 30px;</p>
+<p>}</p>
+<p><br></p>
+<p>.logo small {</p>
+<p>  display: block;</p>
+<p>  font-size: 10px;</p>
+<p>  color: #aaa;</p>
+<p>  letter-spacing: 2px;</p>
+<p>  margin-top: 5px;</p>
+<p>}</p>
+<p><br></p>
+<p>.nav-button {</p>
+<p>  display: block;</p>
+<p>  width: 100%;</p>
+<p>  border: 0;</p>
+<p>  background: transparent;</p>
+<p>  color: #ccc;</p>
+<p>  text-align: left;</p>
+<p>  padding: 13px 10px;</p>
+<p>  margin-bottom: 7px;</p>
+<p>  border-radius: 8px;</p>
+<p>  font-size: 14px;</p>
+<p>}</p>
+<p><br></p>
+<p>.nav-button.active,</p>
+<p>.nav-button:hover {</p>
+<p>  background: #3a171b;</p>
+<p>  color: white;</p>
+<p>  border-left: 3px solid var(--red2);</p>
+<p>}</p>
+<p><br></p>
+<p>/* HUVUDINNEHÅLL */</p>
+<p><br></p>
+<p>.main {</p>
+<p>  flex: 1;</p>
+<p>  min-width: 0;</p>
+<p>  padding: 20px;</p>
+<p>}</p>
+<p><br></p>
+<p>.topbar {</p>
+<p>  display: flex;</p>
+<p>  align-items: center;</p>
+<p>  justify-content: space-between;</p>
+<p>  flex-wrap: wrap;</p>
+<p>  gap: 12px;</p>
+<p>  margin-bottom: 22px;</p>
+<p>}</p>
+<p><br></p>
+<p>h1 {</p>
+<p>  font-size: 25px;</p>
+<p>  margin: 0;</p>
+<p>}</p>
+<p><br></p>
+<p>h2 {</p>
+<p>  font-size: 20px;</p>
+<p>  margin: 20px 0 15px;</p>
+<p>}</p>
+<p><br></p>
+<p>h3 {</p>
+<p>  font-size: 16px;</p>
+<p>  margin: 0 0 8px;</p>
+<p>}</p>
+<p><br></p>
+<p>.muted {</p>
+<p>  color: var(--muted);</p>
+<p>  font-size: 13px;</p>
+<p>}</p>
+<p><br></p>
+<p>.action-button {</p>
+<p>  background: var(--red);</p>
+<p>  border: 0;</p>
+<p>  color: white;</p>
+<p>  padding: 11px 15px;</p>
+<p>  border-radius: 7px;</p>
+<p>  font-weight: bold;</p>
+<p>}</p>
+<p><br></p>
+<p>.action-button:hover {</p>
+<p>  background: var(--red2);</p>
+<p>}</p>
+<p><br></p>
+<p>.secondary-button {</p>
+<p>  background: #292929;</p>
+<p>  border: 1px solid #444;</p>
+<p>  color: white;</p>
+<p>  padding: 10px 13px;</p>
+<p>  border-radius: 7px;</p>
+<p>}</p>
+<p><br></p>
+<p>.secondary-button:hover {</p>
+<p>  background: #383838;</p>
+<p>}</p>
+<p><br></p>
+<p>.status {</p>
+<p>  padding: 10px 12px;</p>
+<p>  background: #202020;</p>
+<p>  border-left: 3px solid var(--red);</p>
+<p>  border-radius: 5px;</p>
+<p>  color: #ddd;</p>
+<p>  font-size: 13px;</p>
+<p>  margin-bottom: 15px;</p>
+<p>  min-height: 35px;</p>
+<p>}</p>
+<p><br></p>
+<p>/* ALBUM */</p>
+<p><br></p>
+<p>.album-grid {</p>
+<p>  display: grid;</p>
+<p>  grid-template-columns: repeat(3, minmax(0, 1fr));</p>
+<p>  gap: 13px;</p>
+<p>}</p>
+<p><br></p>
+<p>.album-card {</p>
+<p>  background: var(--panel);</p>
+<p>  border: 1px solid var(--border);</p>
+<p>  border-radius: 9px;</p>
+<p>  padding: 9px;</p>
+<p>  min-width: 0;</p>
+<p>  cursor: pointer;</p>
+<p>  transition: background .15s;</p>
+<p>}</p>
+<p><br></p>
+<p>.album-card:hover {</p>
+<p>  background: #292020;</p>
+<p>}</p>
+<p><br></p>
+<p>.album-cover {</p>
+<p>  width: 100%;</p>
+<p>  aspect-ratio: 1 / 1;</p>
+<p>  object-fit: cover;</p>
+<p>  border-radius: 6px;</p>
+<p>  background: #292929;</p>
+<p>  display: block;</p>
+<p>  margin-bottom: 9px;</p>
+<p>}</p>
+<p><br></p>
+<p>.album-name {</p>
+<p>  font-weight: bold;</p>
+<p>  font-size: 13px;</p>
+<p>  overflow-wrap: anywhere;</p>
+<p>}</p>
+<p><br></p>
+<p>.album-artist {</p>
+<p>  font-size: 11px;</p>
+<p>  color: var(--muted);</p>
+<p>  margin-top: 4px;</p>
+<p>  overflow-wrap: anywhere;</p>
+<p>}</p>
+<p><br></p>
+<p>/* LÅTLISTA */</p>
+<p><br></p>
+<p>.track-list {</p>
+<p>  display: flex;</p>
+<p>  flex-direction: column;</p>
+<p>  gap: 7px;</p>
+<p>}</p>
+<p><br></p>
+<p>.track-row {</p>
+<p>  display: flex;</p>
+<p>  align-items: center;</p>
+<p>  gap: 11px;</p>
+<p>  background: var(--panel);</p>
+<p>  border: 1px solid var(--border);</p>
+<p>  border-radius: 8px;</p>
+<p>  padding: 9px;</p>
+<p>  min-width: 0;</p>
+<p>}</p>
+<p><br></p>
+<p>.track-cover {</p>
+<p>  width: 48px;</p>
+<p>  height: 48px;</p>
+<p>  object-fit: cover;</p>
+<p>  background: #303030;</p>
+<p>  border-radius: 5px;</p>
+<p>  flex-shrink: 0;</p>
+<p>}</p>
+<p><br></p>
+<p>.track-info {</p>
+<p>  flex: 1;</p>
+<p>  min-width: 0;</p>
+<p>}</p>
+<p><br></p>
+<p>.track-title {</p>
+<p>  font-size: 14px;</p>
+<p>  font-weight: bold;</p>
+<p>  overflow: hidden;</p>
+<p>  text-overflow: ellipsis;</p>
+<p>  white-space: nowrap;</p>
+<p>}</p>
+<p><br></p>
+<p>.track-artist {</p>
+<p>  color: var(--muted);</p>
+<p>  font-size: 12px;</p>
+<p>  margin-top: 5px;</p>
+<p>  overflow: hidden;</p>
+<p>  text-overflow: ellipsis;</p>
+<p>  white-space: nowrap;</p>
+<p>}</p>
+<p><br></p>
+<p>.track-play {</p>
+<p>  border: 0;</p>
+<p>  border-radius: 50%;</p>
+<p>  width: 38px;</p>
+<p>  height: 38px;</p>
+<p>  background: var(--red);</p>
+<p>  color: white;</p>
+<p>  flex-shrink: 0;</p>
+<p>  font-size: 16px;</p>
+<p>}</p>
+<p><br></p>
+<p>/* ARTISTER */</p>
+<p><br></p>
+<p>.artist-card {</p>
+<p>  background: var(--panel);</p>
+<p>  border: 1px solid var(--border);</p>
+<p>  border-radius: 8px;</p>
+<p>  padding: 15px;</p>
+<p>  margin-bottom: 8px;</p>
+<p>  cursor: pointer;</p>
+<p>}</p>
+<p><br></p>
+<p>/* SPELARE */</p>
+<p><br></p>
+<p>.player {</p>
+<p>  position: fixed;</p>
+<p>  z-index: 20;</p>
+<p>  bottom: 0;</p>
+<p>  left: 0;</p>
+<p>  right: 0;</p>
+<p>  background: #181818;</p>
+<p>  border-top: 2px solid var(--red);</p>
+<p>  padding: 10px 15px;</p>
+<p>  display: grid;</p>
+<p>  grid-template-columns: minmax(100px, 1fr) minmax(150px, 2fr) minmax(80px, 1fr);</p>
+<p>  gap: 12px;</p>
+<p>  align-items: center;</p>
+<p>  padding-bottom: max(10px, env(safe-area-inset-bottom));</p>
+<p>}</p>
+<p><br></p>
+<p>.now-playing {</p>
+<p>  min-width: 0;</p>
+<p>}</p>
+<p><br></p>
+<p>.now-title {</p>
+<p>  font-size: 13px;</p>
+<p>  font-weight: bold;</p>
+<p>  overflow: hidden;</p>
+<p>  text-overflow: ellipsis;</p>
+<p>  white-space: nowrap;</p>
+<p>}</p>
+<p><br></p>
+<p>.now-artist {</p>
+<p>  font-size: 11px;</p>
+<p>  color: var(--muted);</p>
+<p>  margin-top: 4px;</p>
+<p>  overflow: hidden;</p>
+<p>  text-overflow: ellipsis;</p>
+<p>  white-space: nowrap;</p>
+<p>}</p>
+<p><br></p>
+<p>.player-controls {</p>
+<p>  display: flex;</p>
+<p>  justify-content: center;</p>
+<p>  align-items: center;</p>
+<p>  gap: 12px;</p>
+<p>}</p>
+<p><br></p>
+<p>.control-button {</p>
+<p>  background: transparent;</p>
+<p>  color: white;</p>
+<p>  border: 0;</p>
+<p>  font-size: 20px;</p>
+<p>  padding: 5px;</p>
+<p>}</p>
+<p><br></p>
+<p>.play-button {</p>
+<p>  width: 42px;</p>
+<p>  height: 42px;</p>
+<p>  border-radius: 50%;</p>
+<p>  border: 0;</p>
+<p>  background: var(--red);</p>
+<p>  color: white;</p>
+<p>  font-size: 18px;</p>
+<p>}</p>
+<p><br></p>
+<p>.progress-area {</p>
+<p>  grid-column: 1 / -1;</p>
+<p>  display: flex;</p>
+<p>  align-items: center;</p>
+<p>  gap: 8px;</p>
+<p>  font-size: 10px;</p>
+<p>  color: #aaa;</p>
+<p>}</p>
+<p><br></p>
+<p>input[type=&quot;range&quot;] {</p>
+<p>  accent-color: var(--red2);</p>
+<p>}</p>
+<p><br></p>
+<p>#progress {</p>
+<p>  flex: 1;</p>
+<p>  min-width: 0;</p>
+<p>}</p>
+<p><br></p>
+<p>.volume-area {</p>
+<p>  display: flex;</p>
+<p>  align-items: center;</p>
+<p>  justify-content: flex-end;</p>
+<p>  gap: 5px;</p>
+<p>}</p>
+<p><br></p>
+<p>#volume {</p>
+<p>  width: 75px;</p>
+<p>}</p>
+<p><br></p>
+<p>/* EQUALIZER */</p>
+<p><br></p>
+<p>.eq-panel {</p>
+<p>  background: var(--panel);</p>
+<p>  border: 1px solid var(--border);</p>
+<p>  border-radius: 10px;</p>
+<p>  padding: 15px;</p>
+<p>  margin-top: 20px;</p>
+<p>}</p>
+<p><br></p>
+<p>.eq-grid {</p>
+<p>  display: grid;</p>
+<p>  grid-template-columns: repeat(5, 1fr);</p>
+<p>  gap: 15px;</p>
+<p>}</p>
+<p><br></p>
+<p>.eq-band {</p>
+<p>  text-align: center;</p>
+<p>  min-width: 0;</p>
+<p>}</p>
+<p><br></p>
+<p>.eq-band input {</p>
+<p>  width: 100%;</p>
+<p>  margin: 15px 0;</p>
+<p>  writing-mode: vertical-lr;</p>
+<p>  direction: rtl;</p>
+<p>  height: 110px;</p>
+<p>}</p>
+<p><br></p>
+<p>.eq-band span {</p>
+<p>  display: block;</p>
+<p>  font-size: 11px;</p>
+<p>  color: #ccc;</p>
+<p>}</p>
+<p><br></p>
+<p>.eq-band output {</p>
+<p>  font-size: 11px;</p>
+<p>  color: var(--red2);</p>
+<p>}</p>
+<p><br></p>
+<p>/* LÅTTEXT */</p>
+<p><br></p>
+<p>.lyrics-box {</p>
+<p>  background: #171717;</p>
+<p>  border: 1px solid var(--border);</p>
+<p>  border-radius: 10px;</p>
+<p>  padding: 18px;</p>
+<p>  margin-top: 18px;</p>
+<p>  min-height: 130px;</p>
+<p>  max-height: 260px;</p>
+<p>  overflow-y: auto;</p>
+<p>  text-align: center;</p>
+<p>}</p>
+<p><br></p>
+<p>.lyrics-line {</p>
+<p>  color: #999;</p>
+<p>  padding: 7px;</p>
+<p>  font-size: 15px;</p>
+<p>}</p>
+<p><br></p>
+<p>.lyrics-line.active {</p>
+<p>  color: white;</p>
+<p>  font-weight: bold;</p>
+<p>  font-size: 18px;</p>
+<p>}</p>
+<p><br></p>
+<p>.empty {</p>
+<p>  color: #888;</p>
+<p>  padding: 30px 10px;</p>
+<p>  text-align: center;</p>
+<p>  font-size: 14px;</p>
+<p>}</p>
+<p><br></p>
+<p>.hidden {</p>
+<p>  display: none !important;</p>
+<p>}</p>
+<p><br></p>
+<p>.help-section {</p>
+<p>  background: var(--panel);</p>
+<p>  padding: 15px;</p>
+<p>  border: 1px solid var(--border);</p>
+<p>  border-radius: 8px;</p>
+<p>  margin-bottom: 12px;</p>
+<p>  line-height: 1.6;</p>
+<p>  font-size: 14px;</p>
+<p>}</p>
+<p><br></p>
+<p>@media (max-width: 650px) {</p>
+<p>  .sidebar {</p>
+<p>    width: 105px;</p>
+<p>    padding: 14px 6px;</p>
+<p>  }</p>
+<p><br></p>
+<p>  .logo {</p>
+<p>    font-size: 15px;</p>
+<p>    margin-left: 3px;</p>
+<p>  }</p>
+<p><br></p>
+<p>  .nav-button {</p>
+<p>    font-size: 12px;</p>
+<p>    padding: 12px 6px;</p>
+<p>  }</p>
+<p><br></p>
+<p>  .main {</p>
+<p>    padding: 13px 10px;</p>
+<p>  }</p>
+<p><br></p>
+<p>  h1 {</p>
+<p>    font-size: 21px;</p>
+<p>  }</p>
+<p><br></p>
+<p>  .album-grid {</p>
+<p>    gap: 8px;</p>
+<p>  }</p>
+<p><br></p>
+<p>  .album-card {</p>
+<p>    padding: 6px;</p>
+<p>  }</p>
+<p><br></p>
+<p>  .album-name {</p>
+<p>    font-size: 11px;</p>
+<p>  }</p>
+<p><br></p>
+<p>  .player {</p>
+<p>    grid-template-columns: minmax(75px, 1fr) minmax(100px, 1.2fr) 65px;</p>
+<p>    gap: 5px;</p>
+<p>    padding-left: 8px;</p>
+<p>    padding-right: 8px;</p>
+<p>  }</p>
+<p><br></p>
+<p>  .player-controls {</p>
+<p>    gap: 5px;</p>
+<p>  }</p>
+<p><br></p>
+<p>  .control-button {</p>
+<p>    font-size: 17px;</p>
+<p>  }</p>
+<p><br></p>
+<p>  .play-button {</p>
+<p>    width: 37px;</p>
+<p>    height: 37px;</p>
+<p>  }</p>
+<p><br></p>
+<p>  #volume {</p>
+<p>    width: 48px;</p>
+<p>  }</p>
+<p>}</p>
+<p>&lt;/style&gt;</p>
+<p>&lt;/head&gt;</p>
+<p><br></p>
+<p>&lt;body&gt;</p>
+<p><br></p>
+<p>&lt;div class=&quot;app&quot;&gt;</p>
+<p><br></p>
+<p>  &lt;aside class=&quot;sidebar&quot;&gt;</p>
+<p>    &lt;div class=&quot;logo&quot;&gt;</p>
+<p>      STENMARK</p>
+<p>      &lt;small&gt;PLAYER&lt;/small&gt;</p>
+<p>    &lt;/div&gt;</p>
+<p><br></p>
+<p>    &lt;button class=&quot;nav-button active&quot; data-view=&quot;albums&quot;&gt;▦ Album&lt;/button&gt;</p>
+<p>    &lt;button class=&quot;nav-button&quot; data-view=&quot;songs&quot;&gt;♫ Låtar&lt;/button&gt;</p>
+<p>    &lt;button class=&quot;nav-button&quot; data-view=&quot;artists&quot;&gt;♬ Artister&lt;/button&gt;</p>
+<p>    &lt;button class=&quot;nav-button&quot; data-view=&quot;help&quot;&gt;? Hjälp&lt;/button&gt;</p>
+<p>  &lt;/aside&gt;</p>
+<p><br></p>
+<p>  &lt;main class=&quot;main&quot;&gt;</p>
+<p><br></p>
+<p>    &lt;div class=&quot;topbar&quot;&gt;</p>
+<p>      &lt;h1 id=&quot;pageTitle&quot;&gt;Album&lt;/h1&gt;</p>
+<p>      &lt;div&gt;</p>
+<p>        &lt;button class=&quot;action-button&quot; id=&quot;addMusicButton&quot;&gt;＋ Lägg till musik&lt;/button&gt;</p>
+<p>      &lt;/div&gt;</p>
+<p>    &lt;/div&gt;</p>
+<p><br></p>
+<p>    &lt;div id=&quot;status&quot; class=&quot;status&quot;&gt;Startar Stenmark Player...&lt;/div&gt;</p>
+<p><br></p>
+<p>    &lt;input</p>
+<p>      id=&quot;fileInput&quot;</p>
+<p>      type=&quot;file&quot;</p>
+<p>      multiple</p>
+<p>      hidden</p>
+<p>    &gt;</p>
+<p><br></p>
+<p>    &lt;input</p>
+<p>      id=&quot;lyricsInput&quot;</p>
+<p>      type=&quot;file&quot;</p>
+<p>      accept=&quot;.lrc,.txt&quot;</p>
+<p>      hidden</p>
+<p>    &gt;</p>
+<p><br></p>
+<p>    &lt;section id=&quot;albumsView&quot;&gt;</p>
+<p>      &lt;div id=&quot;albumGrid&quot; class=&quot;album-grid&quot;&gt;</p>
+<p>        &lt;div class=&quot;empty&quot;&gt;Inga album ännu. Lägg till musik.&lt;/div&gt;</p>
+<p>      &lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p><br></p>
+<p>    &lt;section id=&quot;songsView&quot; class=&quot;hidden&quot;&gt;</p>
+<p>      &lt;div class=&quot;topbar&quot;&gt;</p>
+<p>        &lt;div class=&quot;muted&quot; id=&quot;songCount&quot;&gt;0 låtar&lt;/div&gt;</p>
+<p>        &lt;button class=&quot;secondary-button&quot; id=&quot;showAllSongs&quot;&gt;Visa alla låtar&lt;/button&gt;</p>
+<p>      &lt;/div&gt;</p>
+<p>      &lt;div id=&quot;trackList&quot; class=&quot;track-list&quot;&gt;&lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p><br></p>
+<p>    &lt;section id=&quot;artistsView&quot; class=&quot;hidden&quot;&gt;</p>
+<p>      &lt;div id=&quot;artistList&quot;&gt;&lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p><br></p>
+<p>    &lt;section id=&quot;helpView&quot; class=&quot;hidden&quot;&gt;</p>
+<p><br></p>
+<p>      &lt;div class=&quot;help-section&quot;&gt;</p>
+<p>        &lt;h3&gt;Importera musik&lt;/h3&gt;</p>
+<p>        Tryck på Lägg till musik och välj en eller flera musikfiler.</p>
+<p>        Importerade låtar sparas i webbläsarens databas när lagringen fungerar.</p>
+<p>      &lt;/div&gt;</p>
+<p><br></p>
+<p>      &lt;div class=&quot;help-section&quot;&gt;</p>
+<p>        &lt;h3&gt;Album och artister&lt;/h3&gt;</p>
+<p>        Album och artistinformation hämtas från musikfilernas taggar när de finns.</p>
+<p>        Om information saknas används filnamnet.</p>
+<p>      &lt;/div&gt;</p>
+<p><br></p>
+<p>      &lt;div class=&quot;help-section&quot;&gt;</p>
+<p>        &lt;h3&gt;Equalizer&lt;/h3&gt;</p>
+<p>        Stenmark Player har en 10-bands equalizer.</p>
+<p>        Reglagen påverkar ljudet när webbläsarens ljudmotor är tillgänglig.</p>
+<p>      &lt;/div&gt;</p>
+<p><br></p>
+<p>      &lt;div class=&quot;help-section&quot;&gt;</p>
+<p>        &lt;h3&gt;Låttexter&lt;/h3&gt;</p>
+<p>        Välj en låt och tryck på Importera LRC.</p>
+<p>        En tidsstämplad LRC-fil kan visa texten i takt med musiken.</p>
+<p>      &lt;/div&gt;</p>
+<p><br></p>
+<p>      &lt;div class=&quot;help-section&quot;&gt;</p>
+<p>        &lt;h3&gt;Viktigt om sparade låtar&lt;/h3&gt;</p>
+<p>        Använd samma webbläsare och samma webbadress varje gång.</p>
+<p>        Om du rensar webbplatsens data kan de sparade låtarna försvinna.</p>
+<p>      &lt;/div&gt;</p>
+<p><br></p>
+<p>    &lt;/section&gt;</p>
+<p><br></p>
+<p>    &lt;section id=&quot;detailsView&quot; class=&quot;hidden&quot;&gt;</p>
+<p>      &lt;button class=&quot;secondary-button&quot; id=&quot;backButton&quot;&gt;← Tillbaka&lt;/button&gt;</p>
+<p>      &lt;h2 id=&quot;detailsTitle&quot;&gt;&lt;/h2&gt;</p>
+<p>      &lt;div id=&quot;detailsTracks&quot; class=&quot;track-list&quot;&gt;&lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p><br></p>
+<p>    &lt;section id=&quot;equalizerView&quot;&gt;</p>
+<p>      &lt;div class=&quot;eq-panel&quot;&gt;</p>
+<p>        &lt;div class=&quot;topbar&quot;&gt;</p>
+<p>          &lt;h2&gt;10-bands equalizer&lt;/h2&gt;</p>
+<p>          &lt;button class=&quot;secondary-button&quot; id=&quot;resetEQ&quot;&gt;Återställ&lt;/button&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p><br></p>
+<p>        &lt;div class=&quot;eq-grid&quot; id=&quot;eqGrid&quot;&gt;&lt;/div&gt;</p>
+<p>      &lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p><br></p>
+<p>    &lt;section id=&quot;lyricsSection&quot;&gt;</p>
+<p>      &lt;div class=&quot;topbar&quot;&gt;</p>
+<p>        &lt;h2&gt;Låttext&lt;/h2&gt;</p>
+<p>        &lt;button class=&quot;secondary-button&quot; id=&quot;importLyricsButton&quot;&gt;Importera LRC&lt;/button&gt;</p>
+<p>      &lt;/div&gt;</p>
+<p>      &lt;div id=&quot;lyricsBox&quot; class=&quot;lyrics-box&quot;&gt;</p>
+<p>        &lt;div class=&quot;muted&quot;&gt;Ingen låttext importerad.&lt;/div&gt;</p>
+<p>      &lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p><br></p>
+<p>  &lt;/main&gt;</p>
+<p>&lt;/div&gt;</p>
+<p><br></p>
+<p>&lt;!-- FAST SPELARE --&gt;</p>
+<p><br></p>
+<p>&lt;div class=&quot;player&quot;&gt;</p>
+<p><br></p>
+<p>  &lt;div class=&quot;now-playing&quot;&gt;</p>
+<p>    &lt;div class=&quot;now-title&quot; id=&quot;nowTitle&quot;&gt;Ingen låt vald&lt;/div&gt;</p>
+<p>    &lt;div class=&quot;now-artist&quot; id=&quot;nowArtist&quot;&gt;Stenmark Player&lt;/div&gt;</p>
+<p>  &lt;/div&gt;</p>
+<p><br></p>
+<p>  &lt;div class=&quot;player-controls&quot;&gt;</p>
+<p>    &lt;button class=&quot;control-button&quot; id=&quot;previousButton&quot; aria-label=&quot;Föregående&quot;&gt;⏮&lt;/button&gt;</p>
+<p>    &lt;button class=&quot;play-button&quot; id=&quot;playButton&quot; aria-label=&quot;Spela&quot;&gt;▶&lt;/button&gt;</p>
+<p>    &lt;button class=&quot;control-button&quot; id=&quot;nextButton&quot; aria-label=&quot;Nästa&quot;&gt;⏭&lt;/button&gt;</p>
+<p>  &lt;/div&gt;</p>
+<p><br></p>
+<p>  &lt;div class=&quot;volume-area&quot;&gt;</p>
+<p>    &lt;span&gt;🔊&lt;/span&gt;</p>
+<p>    &lt;input id=&quot;volume&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;1&quot; step=&quot;0.01&quot; value=&quot;0.8&quot;&gt;</p>
+<p>  &lt;/div&gt;</p>
+<p><br></p>
+<p>  &lt;div class=&quot;progress-area&quot;&gt;</p>
+<p>    &lt;span id=&quot;currentTime&quot;&gt;0:00&lt;/span&gt;</p>
+<p>    &lt;input id=&quot;progress&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;1000&quot; value=&quot;0&quot;&gt;</p>
+<p>    &lt;span id=&quot;duration&quot;&gt;0:00&lt;/span&gt;</p>
+<p>  &lt;/div&gt;</p>
+<p><br></p>
+<p>&lt;/div&gt;</p>
+<p><br></p>
+<p>&lt;audio id=&quot;audio&quot; preload=&quot;metadata&quot;&gt;&lt;/audio&gt;</p>
+<p><br></p>
+<p>&lt;script&gt;</p>
+<p>&quot;use strict&quot;;</p>
+<p><br></p>
+<p>/* =========================================</p>
+<p>   GRUNDINSTÄLLNINGAR</p>
+<p>========================================= */</p>
+<p><br></p>
+<p>const DB_NAME = &quot;StenmarkPlayerDB&quot;;</p>
+<p>const DB_VERSION = 1;</p>
+<p>const STORE_NAME = &quot;music&quot;;</p>
+<p><br></p>
+<p>let db = null;</p>
+<p>let dbReady = false;</p>
+<p><br></p>
+<p>let tracks = [];</p>
+<p>let currentIndex = -1;</p>
+<p>let currentView = &quot;albums&quot;;</p>
+<p>let previousView = &quot;albums&quot;;</p>
+<p><br></p>
+<p>let importQueue = [];</p>
+<p>let importing = false;</p>
+<p><br></p>
+<p>let audioContext = null;</p>
+<p>let sourceNode = null;</p>
+<p>let eqFilters = [];</p>
+<p><br></p>
+<p>let currentLyrics = [];</p>
+<p>let activeLyricIndex = -1;</p>
+<p><br></p>
+<p>const audio = document.getElementById(&quot;audio&quot;);</p>
+<p><br></p>
+<p>const statusElement = document.getElementById(&quot;status&quot;);</p>
+<p>const fileInput = document.getElementById(&quot;fileInput&quot;);</p>
+<p><br></p>
+<p>const DEFAULT_COVER =</p>
+<p>  &quot;data:image/svg+xml;charset=UTF-8,&quot; +</p>
+<p>  encodeURIComponent(`</p>
+<p>    &lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;300&quot; height=&quot;300&quot;&gt;</p>
+<p>      &lt;rect width=&quot;100%&quot; height=&quot;100%&quot; fill=&quot;#292929&quot;/&gt;</p>
+<p>      &lt;circle cx=&quot;150&quot; cy=&quot;150&quot; r=&quot;95&quot; fill=&quot;#171717&quot;/&gt;</p>
+<p>      &lt;circle cx=&quot;150&quot; cy=&quot;150&quot; r=&quot;18&quot; fill=&quot;#b51f2b&quot;/&gt;</p>
+<p>      &lt;text x=&quot;150&quot; y=&quot;245&quot; text-anchor=&quot;middle&quot;</p>
+<p>        font-family=&quot;Arial&quot; font-size=&quot;22&quot; fill=&quot;#eeeeee&quot;&gt;</p>
+<p>        STENMARK</p>
+<p>      &lt;/text&gt;</p>
+<p>    &lt;/svg&gt;</p>
+<p>  `);</p>
+<p><br></p>
+<p>function setStatus(message) {</p>
+<p>  statusElement.textContent = message;</p>
+<p>}</p>
+<p><br></p>
+<p>function safeText(value, fallback) {</p>
+<p>  if (typeof value !== &quot;string&quot;) return fallback;</p>
+<p>  const clean = value.trim();</p>
+<p>  return clean || fallback;</p>
+<p>}</p>
+<p><br></p>
+<p>function formatTime(seconds) {</p>
+<p>  if (!Number.isFinite(seconds)) return &quot;0:00&quot;;</p>
+<p>  const minutes = Math.floor(seconds / 60);</p>
+<p>  const remaining = Math.floor(seconds % 60);</p>
+<p>  return minutes + &quot;:&quot; + String(remaining).padStart(2, &quot;0&quot;);</p>
+<p>}</p>
+<p><br></p>
+<p>function makeTrackId(file) {</p>
+<p>  return [</p>
+<p>    file.name,</p>
+<p>    file.size,</p>
+<p>    file.lastModified,</p>
+<p>    file.webkitRelativePath || &quot;&quot;</p>
+<p>  ].join(&quot;|&quot;);</p>
+<p>}</p>
+<p><br></p>
+<p>/* =========================================</p>
+<p>   INDEXEDDB</p>
+<p>========================================= */</p>
+<p><br></p>
+<p>function openDatabase() {</p>
+<p>  return new Promise((resolve) =&gt; {</p>
+<p>    if (!(&quot;indexedDB&quot; in window)) {</p>
+<p>      setStatus(&quot;IndexedDB saknas. Musik kan spelas tillfälligt men sparas inte.&quot;);</p>
+<p>      resolve(false);</p>
+<p>      return;</p>
+<p>    }</p>
+<p><br></p>
+<p>    let request;</p>
+<p><br></p>
+<p>    try {</p>
+<p>      request = indexedDB.open(DB_NAME, DB_VERSION);</p>
+<p>    } catch (error) {</p>
+<p>      console.error(error);</p>
+<p>      setStatus(&quot;Kunde inte öppna musikbiblioteket.&quot;);</p>
+<p>      resolve(false);</p>
+<p>      return;</p>
+<p>    }</p>
+<p><br></p>
+<p>    request.onupgradeneeded = function(event) {</p>
+<p>      const database = event.target.result;</p>
+<p><br></p>
+<p>      if (!database.objectStoreNames.contains(STORE_NAME)) {</p>
+<p>        database.createObjectStore(STORE_NAME, {</p>
+<p>          keyPath: &quot;id&quot;</p>
+<p>        });</p>
+<p>      }</p>
+<p>    };</p>
+<p><br></p>
+<p>    request.onsuccess = async function(event) {</p>
+<p>      db = event.target.result;</p>
+<p>      dbReady = true;</p>
+<p><br></p>
+<p>      db.onversionchange = function() {</p>
+<p>        db.close();</p>
+<p>        db = null;</p>
+<p>        dbReady = false;</p>
+<p>      };</p>
+<p><br></p>
+<p>      try {</p>
+<p>        await loadSavedTracks();</p>
+<p>        setStatus(&quot;Biblioteket är redo. &quot; + tracks.length + &quot; låtar finns sparade.&quot;);</p>
+<p><br></p>
+<p>        if (navigator.storage &amp;&amp; navigator.storage.persist) {</p>
+<p>          navigator.storage.persist().catch(() =&gt; {});</p>
+<p>        }</p>
+<p><br></p>
+<p>        resolve(true);</p>
+<p>      } catch (error) {</p>
+<p>        console.error(error);</p>
+<p>        setStatus(&quot;Databasen öppnades men kunde inte läsa biblioteket.&quot;);</p>
+<p>        resolve(true);</p>
+<p>      }</p>
+<p>    };</p>
+<p><br></p>
+<p>    request.onerror = function() {</p>
+<p>      console.error(request.error);</p>
+<p>      setStatus(&quot;Kunde inte öppna databasen. Du kan ändå prova att importera musik.&quot;);</p>
+<p>      resolve(false);</p>
+<p>    };</p>
+<p><br></p>
+<p>    request.onblocked = function() {</p>
+<p>      setStatus(&quot;Databasen är upptagen. Stäng andra öppna flikar med spelaren.&quot;);</p>
+<p>    };</p>
+<p>  });</p>
+<p>}</p>
+<p><br></p>
+<p>function databaseGetAll() {</p>
+<p>  return new Promise((resolve, reject) =&gt; {</p>
+<p>    if (!db) {</p>
+<p>      reject(new Error(&quot;Databasen är inte tillgänglig.&quot;));</p>
+<p>      return;</p>
+<p>    }</p>
+<p><br></p>
+<p>    let transaction;</p>
+<p><br></p>
+<p>    try {</p>
+<p>      transaction = db.transaction(STORE_NAME, &quot;readonly&quot;);</p>
+<p>    } catch (error) {</p>
+<p>      reject(error);</p>
+<p>      return;</p>
+<p>    }</p>
+<p><br></p>
+<p>    const request = transaction.objectStore(STORE_NAME).getAll();</p>
+<p><br></p>
+<p>    request.onsuccess = () =&gt; resolve(request.result || []);</p>
+<p>    request.onerror = () =&gt; reject(request.error);</p>
+<p>  });</p>
+<p>}</p>
+<p><br></p>
+<p>function databaseSave(track) {</p>
+<p>  return new Promise((resolve, reject) =&gt; {</p>
+<p>    if (!db) {</p>
+<p>      reject(new Error(&quot;Databasen är inte tillgänglig.&quot;));</p>
+<p>      return;</p>
+<p>    }</p>
+<p><br></p>
+<p>    let transaction;</p>
+<p><br></p>
+<p>    try {</p>
+<p>      transaction = db.transaction(STORE_NAME, &quot;readwrite&quot;);</p>
+<p>      transaction.objectStore(STORE_NAME).put(track);</p>
+<p>    } catch (error) {</p>
+<p>      reject(error);</p>
+<p>      return;</p>
+<p>    }</p>
+<p><br></p>
+<p>    transaction.oncomplete = () =&gt; resolve(true);</p>
+<p>    transaction.onerror = () =&gt; reject(transaction.error);</p>
+<p>    transaction.onabort = () =&gt; reject(transaction.error || new Error(&quot;Sparningen avbröts.&quot;));</p>
+<p>  });</p>
+<p>}</p>
+<p><br></p>
+<p>async function loadSavedTracks() {</p>
+<p>  const saved = await databaseGetAll();</p>
+<p><br></p>
+<p>  tracks = [];</p>
+<p><br></p>
+<p>  for (const item of saved) {</p>
+<p>    if (!item || !item.id || !item.file) continue;</p>
+<p><br></p>
+<p>    const track = {</p>
+<p>      ...item,</p>
+<p>      file: item.file,</p>
+<p>      url: URL.createObjectURL(item.file),</p>
+<p>      coverUrl: item.coverBlob</p>
+<p>        ? URL.createObjectURL(item.coverBlob)</p>
+<p>        : DEFAULT_COVER</p>
+<p>    };</p>
+<p><br></p>
+<p>    tracks.push(track);</p>
+<p>  }</p>
+<p><br></p>
+<p>  renderLibrary();</p>
+<p><br></p>
+<p>  if (tracks.length &gt; 0) {</p>
+<p>    selectTrack(0, false);</p>
+<p>  }</p>
+<p>}</p>
+<p><br></p>
+<p>/* =========================================</p>
+<p>   TAGGLÄSNING</p>
+<p>========================================= */</p>
+<p><br></p>
+<p>function readTags(file) {</p>
+<p>  return new Promise((resolve) =&gt; {</p>
+<p>    const fallback = {</p>
+<p>      title: file.name.replace(/\.[^/.]+$/, &quot;&quot;),</p>
+<p>      artist: &quot;Okänd artist&quot;,</p>
+<p>      album: &quot;Okänt album&quot;,</p>
+<p>      coverBlob: null</p>
+<p>    };</p>
+<p><br></p>
+<p>    if (!window.jsmediatags || !file) {</p>
+<p>      resolve(fallback);</p>
+<p>      return;</p>
+<p>    }</p>
+<p><br></p>
+<p>    let finished = false;</p>
+<p><br></p>
+<p>    const timeout = setTimeout(() =&gt; {</p>
+<p>      if (!finished) {</p>
+<p>        finished = true;</p>
+<p>        resolve(fallback);</p>
+<p>      }</p>
+<p>    }, 7000);</p>
+<p><br></p>
+<p>    try {</p>
+<p>      window.jsmediatags.read(file, {</p>
+<p>        onSuccess: function(result) {</p>
+<p>          if (finished) return;</p>
+<p>          finished = true;</p>
+<p>          clearTimeout(timeout);</p>
+<p><br></p>
+<p>          const tags = result.tags || {};</p>
+<p><br></p>
+<p>          let coverBlob = null;</p>
+<p><br></p>
+<p>          if (tags.picture &amp;&amp; tags.picture.data) {</p>
+<p>            try {</p>
+<p>              const picture = tags.picture;</p>
+<p>              const bytes = new Uint8Array(picture.data);</p>
+<p>              coverBlob = new Blob([bytes], {</p>
+<p>                type: picture.format || &quot;image/jpeg&quot;</p>
+<p>              });</p>
+<p>            } catch (error) {</p>
+<p>              console.warn(&quot;Kunde inte läsa omslagsbilden.&quot;, error);</p>
+<p>            }</p>
+<p>          }</p>
+<p><br></p>
+<p>          resolve({</p>
+<p>            title: safeText(tags.title, fallback.title),</p>
+<p>            artist: safeText(tags.artist, fallback.artist),</p>
+<p>            album: safeText(tags.album, fallback.album),</p>
+<p>            coverBlob</p>
+<p>          });</p>
+<p>        },</p>
+<p><br></p>
+<p>        onError: function(error) {</p>
+<p>          console.warn(&quot;Taggläsning misslyckades:&quot;, error);</p>
+<p>          if (finished) return;</p>
+<p>          finished = true;</p>
+<p>          clearTimeout(timeout);</p>
+<p>          resolve(fallback);</p>
+<p>        }</p>
+<p>      });</p>
+<p>    } catch (error) {</p>
+<p>      console.warn(error);</p>
+<p>      if (!finished) {</p>
+<p>        finished = true;</p>
+<p>        clearTimeout(timeout);</p>
+<p>        resolve(fallback);</p>
+<p>      }</p>
+<p>    }</p>
+<p>  });</p>
+<p>}</p>
+<p><br></p>
+<p>/* =========================================</p>
+<p>   IMPORT AV MUSIK</p>
+<p>========================================= */</p>
+<p><br></p>
+<p>document.getElementById(&quot;addMusicButton&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>  fileInput.click();</p>
+<p>});</p>
+<p><br></p>
+<p>fileInput.addEventListener(&quot;change&quot;, function() {</p>
+<p>  const selectedFiles = Array.from(this.files || []);</p>
+<p><br></p>
+<p>  // Nollställ så att samma fil kan väljas igen.</p>
+<p>  this.value = &quot;&quot;;</p>
+<p><br></p>
+<p>  if (!selectedFiles.length) {</p>
+<p>    return;</p>
+<p>  }</p>
+<p><br></p>
+<p>  const audioFiles = selectedFiles.filter(file =&gt; {</p>
+<p>    return file.type.startsWith(&quot;audio/&quot;) ||</p>
+<p>      /\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|wma|aiff|aif)$/i.test(file.name);</p>
+<p>  });</p>
+<p><br></p>
+<p>  if (!audioFiles.length) {</p>
+<p>    setStatus(&quot;Inga ljudfiler hittades i ditt val.&quot;);</p>
+<p>    return;</p>
+<p>  }</p>
+<p><br></p>
+<p>  importQueue.push(...audioFiles);</p>
+<p>  processImportQueue();</p>
+<p>});</p>
+<p><br></p>
+<p>async function processImportQueue() {</p>
+<p>  if (importing) return;</p>
+<p><br></p>
+<p>  importing = true;</p>
+<p><br></p>
+<p>  let imported = 0;</p>
+<p>  let failed = 0;</p>
+<p><br></p>
+<p>  const total = importQueue.length;</p>
+<p><br></p>
+<p>  while (importQueue.length &gt; 0) {</p>
+<p>    const file = importQueue.shift();</p>
+<p><br></p>
+<p>    const id = makeTrackId(file);</p>
+<p><br></p>
+<p>    if (tracks.some(track =&gt; track.id === id)) {</p>
+<p>      imported++;</p>
+<p>      setStatus(&quot;Hoppar över redan importerad fil: &quot; + file.name);</p>
+<p>      continue;</p>
+<p>    }</p>
+<p><br></p>
+<p>    setStatus(&quot;Läser in &quot; + file.name + &quot;...&quot;);</p>
+<p><br></p>
+<p>    try {</p>
+<p>      const tags = await readTags(file);</p>
+<p><br></p>
+<p>      const record = {</p>
+<p>        id,</p>
+<p>        name: file.name,</p>
+<p>        title: tags.title,</p>
+<p>        artist: tags.artist,</p>
+<p>        album: tags.album,</p>
+<p>        file,</p>
+<p>        coverBlob: tags.coverBlob || null,</p>
+<p>        lyrics: [],</p>
+<p>        importedAt: Date.now()</p>
+<p>      };</p>
+<p><br></p>
+<p>      const track = {</p>
+<p>        ...record,</p>
+<p>        url: URL.createObjectURL(file),</p>
+<p>        coverUrl: tags.coverBlob</p>
+<p>          ? URL.createObjectURL(tags.coverBlob)</p>
+<p>          : DEFAULT_COVER</p>
+<p>      };</p>
+<p><br></p>
+<p>      // Lägg till i biblioteket även om databassparning inte fungerar.</p>
+<p>      tracks.push(track);</p>
+<p><br></p>
+<p>      if (dbReady &amp;&amp; db) {</p>
+<p>        try {</p>
+<p>          await databaseSave(record);</p>
+<p>        } catch (saveError) {</p>
+<p>          console.error(&quot;Kunde inte spara filen:&quot;, saveError);</p>
+<p>          setStatus(&quot;Låten är tillgänglig nu men kunde inte sparas permanent: &quot; + file.name);</p>
+<p>        }</p>
+<p>      }</p>
+<p><br></p>
+<p>      imported++;</p>
+<p>      renderLibrary();</p>
+<p><br></p>
+<p>      if (currentIndex === -1) {</p>
+<p>        selectTrack(0, false);</p>
+<p>      }</p>
+<p><br></p>
+<p>    } catch (error) {</p>
+<p>      console.error(&quot;Importfel:&quot;, error);</p>
+<p>      failed++;</p>
+<p>    }</p>
+<p>  }</p>
+<p><br></p>
+<p>  importing = false;</p>
+<p><br></p>
+<p>  renderLibrary();</p>
+<p><br></p>
+<p>  setStatus(</p>
+<p>    &quot;Import klar. &quot; + imported + &quot; filer behandlade. &quot; +</p>
+<p>    failed + &quot; fel. Biblioteket innehåller &quot; + tracks.length + &quot; låtar.&quot;</p>
+<p>  );</p>
+<p>}</p>
+<p><br></p>
+<p>/* =========================================</p>
+<p>   VYER OCH NAVIGERING</p>
+<p>========================================= */</p>
+<p><br></p>
+<p>const views = {</p>
+<p>  albums: document.getElementById(&quot;albumsView&quot;),</p>
+<p>  songs: document.getElementById(&quot;songsView&quot;),</p>
+<p>  artists: document.getElementById(&quot;artistsView&quot;),</p>
+<p>  help: document.getElementById(&quot;helpView&quot;),</p>
+<p>  details: document.getElementById(&quot;detailsView&quot;)</p>
+<p>};</p>
+<p><br></p>
+<p>function showView(view) {</p>
+<p>  currentView = view;</p>
+<p><br></p>
+<p>  Object.entries(views).forEach(([name, element]) =&gt; {</p>
+<p>    element.classList.toggle(&quot;hidden&quot;, name !== view);</p>
+<p>  });</p>
+<p><br></p>
+<p>  document.getElementById(&quot;equalizerView&quot;).classList.toggle(</p>
+<p>    &quot;hidden&quot;,</p>
+<p>    view === &quot;help&quot; || view === &quot;details&quot;</p>
+<p>  );</p>
+<p><br></p>
+<p>  document.getElementById(&quot;lyricsSection&quot;).classList.toggle(</p>
+<p>    &quot;hidden&quot;,</p>
+<p>    view === &quot;help&quot; || view === &quot;details&quot;</p>
+<p>  );</p>
+<p><br></p>
+<p>  document.querySelectorAll(&quot;.nav-button&quot;).forEach(button =&gt; {</p>
+<p>    button.classList.toggle(&quot;active&quot;, button.dataset.view === view);</p>
+<p>  });</p>
+<p><br></p>
+<p>  const titles = {</p>
+<p>    albums: &quot;Album&quot;,</p>
+<p>    songs: &quot;Låtar&quot;,</p>
+<p>    artists: &quot;Artister&quot;,</p>
+<p>    help: &quot;Hjälp&quot;,</p>
+<p>    details: &quot;Bibliotek&quot;</p>
+<p>  };</p>
+<p><br></p>
+<p>  document.getElementById(&quot;pageTitle&quot;).textContent = titles[view] || &quot;Stenmark Player&quot;;</p>
+<p>}</p>
+<p><br></p>
+<p>document.querySelectorAll(&quot;.nav-button&quot;).forEach(button =&gt; {</p>
+<p>  button.addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>    showView(button.dataset.view);</p>
+<p>  });</p>
+<p>});</p>
+<p><br></p>
+<p>/* =========================================</p>
+<p>   BIBLIOTEK OCH RENDERING</p>
+<p>========================================= */</p>
+<p><br></p>
+<p>function renderLibrary() {</p>
+<p>  renderAlbums();</p>
+<p>  renderSongs();</p>
+<p>  renderArtists();</p>
+<p>}</p>
+<p><br></p>
+<p>function renderAlbums() {</p>
+<p>  const grid = document.getElementById(&quot;albumGrid&quot;);</p>
+<p>  grid.replaceChildren();</p>
+<p><br></p>
+<p>  const albums = new Map();</p>
+<p><br></p>
+<p>  tracks.forEach(track =&gt; {</p>
+<p>    const key = track.album + &quot;||&quot; + track.artist;</p>
+<p><br></p>
+<p>    if (!albums.has(key)) {</p>
+<p>      albums.set(key, {</p>
+<p>        name: track.album,</p>
+<p>        artist: track.artist,</p>
+<p>        cover: track.coverUrl,</p>
+<p>        tracks: []</p>
+<p>      });</p>
+<p>    }</p>
+<p><br></p>
+<p>    albums.get(key).tracks.push(track);</p>
+<p>  });</p>
+<p><br></p>
+<p>  if (albums.size === 0) {</p>
+<p>    grid.innerHTML = &#39;&lt;div class=&quot;empty&quot;&gt;Inga album ännu. Lägg till musik.&lt;/div&gt;&#39;;</p>
+<p>    return;</p>
+<p>  }</p>
+<p><br></p>
+<p>  albums.forEach(album =&gt; {</p>
+<p>    const card = document.createElement(&quot;div&quot;);</p>
+<p>    card.className = &quot;album-card&quot;;</p>
+<p><br></p>
+<p>    const cover = document.createElement(&quot;img&quot;);</p>
+<p>    cover.className = &quot;album-cover&quot;;</p>
+<p>    cover.src = album.cover || DEFAULT_COVER;</p>
+<p>    cover.alt = &quot;Albumomslag&quot;;</p>
+<p><br></p>
+<p>    const name = document.createElement(&quot;div&quot;);</p>
+<p>    name.className = &quot;album-name&quot;;</p>
+<p>    name.textContent = album.name;</p>
+<p><br></p>
+<p>    const artist = document.createElement(&quot;div&quot;);</p>
+<p>    artist.className = &quot;album-artist&quot;;</p>
+<p>    artist.textContent = album.artist + &quot; · &quot; + album.tracks.length + &quot; låtar&quot;;</p>
+<p><br></p>
+<p>    card.append(cover, name, artist);</p>
+<p><br></p>
+<p>    card.addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>      openDetails(album.name, album.tracks);</p>
+<p>    });</p>
+<p><br></p>
+<p>    grid.appendChild(card);</p>
+<p>  });</p>
+<p>}</p>
+<p><br></p>
+<p>function createTrackRow(track) {</p>
+<p>  const row = document.createElement(&quot;div&quot;);</p>
+<p>  row.className = &quot;track-row&quot;;</p>
+<p><br></p>
+<p>  const cover = document.createElement(&quot;img&quot;);</p>
+<p>  cover.className = &quot;track-cover&quot;;</p>
+<p>  cover.src = track.coverUrl || DEFAULT_COVER;</p>
+<p>  cover.alt = &quot;&quot;;</p>
+<p><br></p>
+<p>  const info = document.createElement(&quot;div&quot;);</p>
+<p>  info.className = &quot;track-info&quot;;</p>
+<p><br></p>
+<p>  const title = document.createElement(&quot;div&quot;);</p>
+<p>  title.className = &quot;track-title&quot;;</p>
+<p>  title.textContent = track.title;</p>
+<p><br></p>
+<p>  const artist = document.createElement(&quot;div&quot;);</p>
+<p>  artist.className = &quot;track-artist&quot;;</p>
+<p>  artist.textContent = track.artist + &quot; · &quot; + track.album;</p>
+<p><br></p>
+<p>  info.append(title, artist);</p>
+<p><br></p>
+<p>  const play = document.createElement(&quot;button&quot;);</p>
+<p>  play.className = &quot;track-play&quot;;</p>
+<p>  play.textContent = &quot;▶&quot;;</p>
+<p>  play.setAttribute(&quot;aria-label&quot;, &quot;Spela &quot; + track.title);</p>
+<p><br></p>
+<p>  play.addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>    const index = tracks.indexOf(track);</p>
+<p>    if (index !== -1) playTrack(index);</p>
+<p>  });</p>
+<p><br></p>
+<p>  row.append(cover, info, play);</p>
+<p><br></p>
+<p>  return row;</p>
+<p>}</p>
+<p><br></p>
+<p>function renderSongs() {</p>
+<p>  const list = document.getElementById(&quot;trackList&quot;);</p>
+<p>  list.replaceChildren();</p>
+<p><br></p>
+<p>  document.getElementById(&quot;songCount&quot;).textContent =</p>
+<p>    tracks.length + (tracks.length === 1 ? &quot; låt&quot; : &quot; låtar&quot;);</p>
+<p><br></p>
+<p>  if (!tracks.length) {</p>
+<p>    list.innerHTML = &#39;&lt;div class=&quot;empty&quot;&gt;Inga låtar importerade ännu.&lt;/div&gt;&#39;;</p>
+<p>    return;</p>
+<p>  }</p>
+<p><br></p>
+<p>  tracks.forEach(track =&gt; {</p>
+<p>    list.appendChild(createTrackRow(track));</p>
+<p>  });</p>
+<p>}</p>
+<p><br></p>
+<p>function renderArtists() {</p>
+<p>  const list = document.getElementById(&quot;artistList&quot;);</p>
+<p>  list.replaceChildren();</p>
+<p><br></p>
+<p>  const artists = new Map();</p>
+<p><br></p>
+<p>  tracks.forEach(track =&gt; {</p>
+<p>    if (!artists.has(track.artist)) {</p>
+<p>      artists.set(track.artist, []);</p>
+<p>    }</p>
+<p><br></p>
+<p>    artists.get(track.artist).push(track);</p>
+<p>  });</p>
+<p><br></p>
+<p>  if (!artists.size) {</p>
+<p>    list.innerHTML = &#39;&lt;div class=&quot;empty&quot;&gt;Inga artister ännu.&lt;/div&gt;&#39;;</p>
+<p>    return;</p>
+<p>  }</p>
+<p><br></p>
+<p>  Array.from(artists.entries())</p>
+<p>    .sort((a, b) =&gt; a[0].localeCompare(b[0], &quot;sv&quot;))</p>
+<p>    .forEach(([artist, artistTracks]) =&gt; {</p>
+<p>      const card = document.createElement(&quot;div&quot;);</p>
+<p>      card.className = &quot;artist-card&quot;;</p>
+<p><br></p>
+<p>      const name = document.createElement(&quot;strong&quot;);</p>
+<p>      name.textContent = artist;</p>
+<p><br></p>
+<p>      const count = document.createElement(&quot;div&quot;);</p>
+<p>      count.className = &quot;muted&quot;;</p>
+<p>      count.textContent = artistTracks.length + &quot; låtar&quot;;</p>
+<p><br></p>
+<p>      card.append(name, count);</p>
+<p><br></p>
+<p>      card.addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>        openDetails(artist, artistTracks);</p>
+<p>      });</p>
+<p><br></p>
+<p>      list.appendChild(card);</p>
+<p>    });</p>
+<p>}</p>
+<p><br></p>
+<p>function openDetails(title, selectedTracks) {</p>
+<p>  previousView = currentView;</p>
+<p><br></p>
+<p>  document.getElementById(&quot;detailsTitle&quot;).textContent = title;</p>
+<p><br></p>
+<p>  const list = document.getElementById(&quot;detailsTracks&quot;);</p>
+<p>  list.replaceChildren();</p>
+<p><br></p>
+<p>  selectedTracks.forEach(track =&gt; {</p>
+<p>    list.appendChild(createTrackRow(track));</p>
+<p>  });</p>
+<p><br></p>
+<p>  showView(&quot;details&quot;);</p>
+<p>}</p>
+<p><br></p>
+<p>document.getElementById(&quot;backButton&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>  showView(previousView || &quot;albums&quot;);</p>
+<p>});</p>
+<p><br></p>
+<p>document.getElementById(&quot;showAllSongs&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>  renderSongs();</p>
+<p>});</p>
+<p><br></p>
+<p>/* =========================================</p>
+<p>   MUSIKUPPSPELNING</p>
+<p>========================================= */</p>
+<p><br></p>
+<p>function selectTrack(index, loadAudio = true) {</p>
+<p>  if (index &lt; 0 || index &gt;= tracks.length) return;</p>
+<p><br></p>
+<p>  currentIndex = index;</p>
+<p><br></p>
+<p>  const track = tracks[index];</p>
+<p><br></p>
+<p>  document.getElementById(&quot;nowTitle&quot;).textContent = track.title;</p>
+<p>  document.getElementById(&quot;nowArtist&quot;).textContent = track.artist;</p>
+<p><br></p>
+<p>  if (loadAudio) {</p>
+<p>    audio.src = track.url;</p>
+<p>    audio.load();</p>
+<p>  }</p>
+<p><br></p>
+<p>  currentLyrics = track.lyrics || [];</p>
+<p>  activeLyricIndex = -1;</p>
+<p>  renderLyrics();</p>
+<p>}</p>
+<p><br></p>
+<p>async function playTrack(index) {</p>
+<p>  if (index &lt; 0 || index &gt;= tracks.length) return;</p>
+<p><br></p>
+<p>  selectTrack(index, true);</p>
+<p><br></p>
+<p>  try {</p>
+<p>    setupAudioEngine();</p>
+<p><br></p>
+<p>    if (audioContext &amp;&amp; audioContext.state === &quot;suspended&quot;) {</p>
+<p>      await audioContext.resume();</p>
+<p>    }</p>
+<p><br></p>
+<p>    await audio.play();</p>
+<p><br></p>
+<p>    document.getElementById(&quot;playButton&quot;).textContent = &quot;Ⅱ&quot;;</p>
+<p>  } catch (error) {</p>
+<p>    console.error(&quot;Uppspelningen misslyckades:&quot;, error);</p>
+<p>    setStatus(&quot;Kunde inte spela filen. Kontrollera att ljudformatet stöds av Chrome.&quot;);</p>
+<p>  }</p>
+<p>}</p>
+<p><br></p>
+<p>async function togglePlayback() {</p>
+<p>  if (currentIndex === -1) {</p>
+<p>    if (tracks.length) {</p>
+<p>      await playTrack(0);</p>
+<p>    } else {</p>
+<p>      setStatus(&quot;Importera musik innan du startar uppspelningen.&quot;);</p>
+<p>    }</p>
+<p>    return;</p>
+<p>  }</p>
+<p><br></p>
+<p>  if (audio.paused) {</p>
+<p>    try {</p>
+<p>      setupAudioEngine();</p>
+<p><br></p>
+<p>      if (audioContext &amp;&amp; audioContext.state === &quot;suspended&quot;) {</p>
+<p>        await audioContext.resume();</p>
+<p>      }</p>
+<p><br></p>
+<p>      await audio.play();</p>
+<p>      document.getElementById(&quot;playButton&quot;).textContent = &quot;Ⅱ&quot;;</p>
+<p>    } catch (error) {</p>
+<p>      console.error(error);</p>
+<p>      setStatus(&quot;Kunde inte starta uppspelningen.&quot;);</p>
+<p>    }</p>
+<p>  } else {</p>
+<p>    audio.pause();</p>
+<p>    document.getElementById(&quot;playButton&quot;).textContent = &quot;▶&quot;;</p>
+<p>  }</p>
+<p>}</p>
+<p><br></p>
+<p>document.getElementById(&quot;playButton&quot;).addEventListener(&quot;click&quot;, togglePlayback);</p>
+<p><br></p>
+<p>document.getElementById(&quot;nextButton&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>  if (!tracks.length) return;</p>
+<p><br></p>
+<p>  const next = currentIndex &lt; 0</p>
+<p>    ? 0</p>
+<p>    : (currentIndex + 1) % tracks.length;</p>
+<p><br></p>
+<p>  playTrack(next);</p>
+<p>});</p>
+<p><br></p>
+<p>document.getElementById(&quot;previousButton&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>  if (!tracks.length) return;</p>
+<p><br></p>
+<p>  const previous = currentIndex &lt;= 0</p>
+<p>    ? tracks.length - 1</p>
+<p>    : currentIndex - 1;</p>
+<p><br></p>
+<p>  playTrack(previous);</p>
+<p>});</p>
+<p><br></p>
+<p>audio.addEventListener(&quot;play&quot;, () =&gt; {</p>
+<p>  document.getElementById(&quot;playButton&quot;).textContent = &quot;Ⅱ&quot;;</p>
+<p>});</p>
+<p><br></p>
+<p>audio.addEventListener(&quot;pause&quot;, () =&gt; {</p>
+<p>  document.getElementById(&quot;playButton&quot;).textContent = &quot;▶&quot;;</p>
+<p>});</p>
+<p><br></p>
+<p>audio.addEventListener(&quot;ended&quot;, () =&gt; {</p>
+<p>  if (tracks.length &gt; 1) {</p>
+<p>    const next = (currentIndex + 1) % tracks.length;</p>
+<p>    playTrack(next);</p>
+<p>  } else {</p>
+<p>    document.getElementById(&quot;playButton&quot;).textContent = &quot;▶&quot;;</p>
+<p>  }</p>
+<p>});</p>
+<p><br></p>
+<p>audio.addEventListener(&quot;error&quot;, () =&gt; {</p>
+<p>  if (audio.src) {</p>
+<p>    setStatus(&quot;Det gick inte att läsa ljudfilen. Formatet kanske inte stöds.&quot;);</p>
+<p>  }</p>
+<p>});</p>
+<p><br></p>
+<p>audio.addEventListener(&quot;timeupdate&quot;, () =&gt; {</p>
+<p>  const progress = document.getElementById(&quot;progress&quot;);</p>
+<p><br></p>
+<p>  if (Number.isFinite(audio.duration) &amp;&amp; audio.duration &gt; 0) {</p>
+<p>    progress.value = String(</p>
+<p>      Math.round((audio.currentTime / audio.duration) * 1000)</p>
+<p>    );</p>
+<p>  }</p>
+<p><br></p>
+<p>  document.getElementById(&quot;currentTime&quot;).textContent =</p>
+<p>    formatTime(audio.currentTime);</p>
+<p><br></p>
+<p>  document.getElementById(&quot;duration&quot;).textContent =</p>
+<p>    formatTime(audio.duration);</p>
+<p><br></p>
+<p>  updateLyrics(audio.currentTime);</p>
+<p>});</p>
+<p><br></p>
+<p>document.getElementById(&quot;progress&quot;).addEventListener(&quot;input&quot;, function() {</p>
+<p>  if (Number.isFinite(audio.duration) &amp;&amp; audio.duration &gt; 0) {</p>
+<p>    audio.currentTime = (Number(this.value) / 1000) * audio.duration;</p>
+<p>  }</p>
+<p>});</p>
+<p><br></p>
+<p>document.getElementById(&quot;volume&quot;).addEventListener(&quot;input&quot;, function() {</p>
+<p>  audio.volume = Number(this.value);</p>
+<p>});</p>
+<p><br></p>
+<p>audio.volume = 0.8;</p>
+<p><br></p>
+<p>/* =========================================</p>
+<p>   10-BANDS EQUALIZER</p>
+<p>========================================= */</p>
+<p><br></p>
+<p>const frequencies = [</p>
+<p>  31, 62, 125, 250, 500,</p>
+<p>  1000, 2000, 4000, 8000, 16000</p>
+<p>];</p>
+<p><br></p>
+<p>const eqValues = new Array(10).fill(0);</p>
+<p><br></p>
+<p>function setupAudioEngine() {</p>
+<p>  if (sourceNode) return true;</p>
+<p><br></p>
+<p>  const AudioContextClass =</p>
+<p>    window.AudioContext || window.webkitAudioContext;</p>
+<p><br></p>
+<p>  if (!AudioContextClass) {</p>
+<p>    setStatus(&quot;Webbläsaren saknar stöd för equalizer.&quot;);</p>
+<p>    return false;</p>
+<p>  }</p>
+<p><br></p>
+<p>  try {</p>
+<p>    audioContext = new AudioContextClass();</p>
+<p><br></p>
+<p>    sourceNode = audioContext.createMediaElementSource(audio);</p>
+<p><br></p>
+<p>    eqFilters = frequencies.map((frequency, index) =&gt; {</p>
+<p>      const filter = audioContext.createBiquadFilter();</p>
+<p><br></p>
+<p>      filter.type = index === 0</p>
+<p>        ? &quot;lowshelf&quot;</p>
+<p>        : index === frequencies.length - 1</p>
+<p>          ? &quot;highshelf&quot;</p>
+<p>          : &quot;peaking&quot;;</p>
+<p><br></p>
+<p>      filter.frequency.value = frequency;</p>
+<p><br></p>
+<p>      if (filter.type === &quot;peaking&quot;) {</p>
+<p>        filter.Q.value = 1.1;</p>
+<p>      }</p>
+<p><br></p>
+<p>      filter.gain.value = eqValues[index];</p>
+<p><br></p>
+<p>      return filter;</p>
+<p>    });</p>
+<p><br></p>
+<p>    let previousNode = sourceNode;</p>
+<p><br></p>
+<p>    eqFilters.forEach(filter =&gt; {</p>
+<p>      previousNode.connect(filter);</p>
+<p>      previousNode = filter;</p>
+<p>    });</p>
+<p><br></p>
+<p>    previousNode.connect(audioContext.destination);</p>
+<p><br></p>
+<p>    return true;</p>
+<p><br></p>
+<p>  } catch (error) {</p>
+<p>    console.error(&quot;Equalizer kunde inte startas:&quot;, error);</p>
+<p><br></p>
+<p>    // Försök att ansluta ljudet direkt så att uppspelningen inte blir tyst.</p>
+<p>    try {</p>
+<p>      if (sourceNode &amp;&amp; audioContext) {</p>
+<p>        sourceNode.connect(audioContext.destination);</p>
+<p>      }</p>
+<p>    } catch (fallbackError) {</p>
+<p>      console.error(fallbackError);</p>
+<p>    }</p>
+<p><br></p>
+<p>    setStatus(&quot;Equalizern kunde inte startas. Kontrollera ljuduppspelningen.&quot;);</p>
+<p>    return false;</p>
+<p>  }</p>
+<p>}</p>
+<p><br></p>
+<p>function createEqualizer() {</p>
+<p>  const grid = document.getElementById(&quot;eqGrid&quot;);</p>
+<p>  grid.replaceChildren();</p>
+<p><br></p>
+<p>  frequencies.forEach((frequency, index) =&gt; {</p>
+<p>    const band = document.createElement(&quot;div&quot;);</p>
+<p>    band.className = &quot;eq-band&quot;;</p>
+<p><br></p>
+<p>    const slider = document.createElement(&quot;input&quot;);</p>
+<p>    slider.type = &quot;range&quot;;</p>
+<p>    slider.min = &quot;-12&quot;;</p>
+<p>    slider.max = &quot;12&quot;;</p>
+<p>    slider.step = &quot;1&quot;;</p>
+<p>    slider.value = &quot;0&quot;;</p>
+<p>    slider.setAttribute(&quot;aria-label&quot;, frequency + &quot; Hz&quot;);</p>
+<p><br></p>
+<p>    const value = document.createElement(&quot;output&quot;);</p>
+<p>    value.textContent = &quot;0 dB&quot;;</p>
+<p><br></p>
+<p>    const label = document.createElement(&quot;span&quot;);</p>
+<p>    label.textContent = frequency &gt;= 1000</p>
+<p>      ? (frequency / 1000) + &quot; kHz&quot;</p>
+<p>      : frequency + &quot; Hz&quot;;</p>
+<p><br></p>
+<p>    slider.addEventListener(&quot;input&quot;, function() {</p>
+<p>      const gain = Number(this.value);</p>
+<p><br></p>
+<p>      eqValues[index] = gain;</p>
+<p>      value.textContent = gain + &quot; dB&quot;;</p>
+<p><br></p>
+<p>      if (setupAudioEngine() &amp;&amp; eqFilters[index]) {</p>
+<p>        eqFilters[index].gain.setTargetAtTime(</p>
+<p>          gain,</p>
+<p>          audioContext.currentTime,</p>
+<p>          0.03</p>
+<p>        );</p>
+<p>      }</p>
+<p>    });</p>
+<p><br></p>
+<p>    band.append(slider, value, label);</p>
+<p>    grid.appendChild(band);</p>
+<p>  });</p>
+<p>}</p>
+<p><br></p>
+<p>document.getElementById(&quot;resetEQ&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>  eqValues.fill(0);</p>
+<p><br></p>
+<p>  document.querySelectorAll(&quot;.eq-band input&quot;).forEach(slider =&gt; {</p>
+<p>    slider.value = &quot;0&quot;;</p>
+<p>  });</p>
+<p><br></p>
+<p>  document.querySelectorAll(&quot;.eq-band output&quot;).forEach(output =&gt; {</p>
+<p>    output.textContent = &quot;0 dB&quot;;</p>
+<p>  });</p>
+<p><br></p>
+<p>  if (sourceNode) {</p>
+<p>    eqFilters.forEach(filter =&gt; {</p>
+<p>      filter.gain.setTargetAtTime(</p>
+<p>        0,</p>
+<p>        audioContext.currentTime,</p>
+<p>        0.03</p>
+<p>      );</p>
+<p>    });</p>
+<p>  }</p>
+<p>});</p>
+<p><br></p>
+<p>/* =========================================</p>
+<p>   LÅTTEXTER / LRC</p>
+<p>========================================= */</p>
+<p><br></p>
+<p>function parseLRC(text) {</p>
+<p>  const lines = [];</p>
+<p><br></p>
+<p>  const regex = /\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\](.*)/g;</p>
+<p><br></p>
+<p>  text.split(/\r?\n/).forEach(line =&gt; {</p>
+<p>    let match;</p>
+<p><br></p>
+<p>    while ((match = regex.exec(line)) !== null) {</p>
+<p>      const minutes = Number(match[1]);</p>
+<p>      const seconds = Number(match[2]);</p>
+<p>      const fraction = match[3] || &quot;0&quot;;</p>
+<p><br></p>
+<p>      const time =</p>
+<p>        minutes * 60 +</p>
+<p>        seconds +</p>
+<p>        Number(&quot;0.&quot; + fraction);</p>
+<p><br></p>
+<p>      const lyric = match[4].trim();</p>
+<p><br></p>
+<p>      if (lyric) {</p>
+<p>        lines.push({</p>
+<p>          time,</p>
+<p>          text: lyric</p>
+<p>        });</p>
+<p>      }</p>
+<p>    }</p>
+<p><br></p>
+<p>    regex.lastIndex = 0;</p>
+<p>  });</p>
+<p><br></p>
+<p>  return lines.sort((a, b) =&gt; a.time - b.time);</p>
+<p>}</p>
+<p><br></p>
+<p>function renderLyrics() {</p>
+<p>  const box = document.getElementById(&quot;lyricsBox&quot;);</p>
+<p>  box.replaceChildren();</p>
+<p><br></p>
+<p>  if (!currentLyrics || currentLyrics.length === 0) {</p>
+<p>    const message = document.createElement(&quot;div&quot;);</p>
+<p>    message.className = &quot;muted&quot;;</p>
+<p>    message.textContent = &quot;Ingen låttext importerad.&quot;;</p>
+<p>    box.appendChild(message);</p>
+<p>    return;</p>
+<p>  }</p>
+<p><br></p>
+<p>  currentLyrics.forEach((line, index) =&gt; {</p>
+<p>    const element = document.createElement(&quot;div&quot;);</p>
+<p>    element.className = &quot;lyrics-line&quot;;</p>
+<p>    element.dataset.index = String(index);</p>
+<p>    element.textContent = line.text;</p>
+<p>    box.appendChild(element);</p>
+<p>  });</p>
+<p><br></p>
+<p>  activeLyricIndex = -1;</p>
+<p>}</p>
+<p><br></p>
+<p>function updateLyrics(time) {</p>
+<p>  if (!currentLyrics.length) return;</p>
+<p><br></p>
+<p>  let active = -1;</p>
+<p><br></p>
+<p>  for (let i = 0; i &lt; currentLyrics.length; i++) {</p>
+<p>    if (time &gt;= currentLyrics[i].time) {</p>
+<p>      active = i;</p>
+<p>    } else {</p>
+<p>      break;</p>
+<p>    }</p>
+<p>  }</p>
+<p><br></p>
+<p>  if (active === activeLyricIndex) return;</p>
+<p><br></p>
+<p>  activeLyricIndex = active;</p>
+<p><br></p>
+<p>  const box = document.getElementById(&quot;lyricsBox&quot;);</p>
+<p><br></p>
+<p>  box.querySelectorAll(&quot;.lyrics-line&quot;).forEach((line, index) =&gt; {</p>
+<p>    line.classList.toggle(&quot;active&quot;, index === active);</p>
+<p>  });</p>
+<p><br></p>
+<p>  if (active &gt;= 0) {</p>
+<p>    const activeElement = box.querySelector(</p>
+<p>      &#39;[data-index=&quot;&#39; + active + &#39;&quot;]&#39;</p>
+<p>    );</p>
+<p><br></p>
+<p>    if (activeElement) {</p>
+<p>      activeElement.scrollIntoView({</p>
+<p>        behavior: &quot;smooth&quot;,</p>
+<p>        block: &quot;center&quot;</p>
+<p>      });</p>
+<p>    }</p>
+<p>  }</p>
+<p>}</p>
+<p><br></p>
+<p>document.getElementById(&quot;importLyricsButton&quot;).addEventListener(&quot;click&quot;, () =&gt; {</p>
+<p>  if (currentIndex === -1) {</p>
+<p>    setStatus(&quot;Välj en låt först innan du importerar låttext.&quot;);</p>
+<p>    return;</p>
+<p>  }</p>
+<p><br></p>
+<p>  document.getElementById(&quot;lyricsInput&quot;).click();</p>
+<p>});</p>
+<p><br></p>
+<p>document.getElementById(&quot;lyricsInput&quot;).addEventListener(&quot;change&quot;, async function() {</p>
+<p>  const file = this.files &amp;&amp; this.files[0];</p>
+<p>  this.value = &quot;&quot;;</p>
+<p><br></p>
+<p>  if (!file || currentIndex === -1) return;</p>
+<p><br></p>
+<p>  try {</p>
+<p>    const text = await file.text();</p>
+<p>    const lyrics = parseLRC(text);</p>
+<p><br></p>
+<p>    if (!lyrics.length) {</p>
+<p>      setStatus(&quot;Filen innehåller inga läsbara tidsstämplar i LRC-format.&quot;);</p>
+<p>      return;</p>
+<p>    }</p>
+<p><br></p>
+<p>    const track = tracks[currentIndex];</p>
+<p><br></p>
+<p>    track.lyrics = lyrics;</p>
+<p>    currentLyrics = lyrics;</p>
+<p><br></p>
+<p>    renderLyrics();</p>
+<p><br></p>
+<p>    if (dbReady &amp;&amp; db) {</p>
+<p>      try {</p>
+<p>        await databaseSave({</p>
+<p>          id: track.id,</p>
+<p>          name: track.name,</p>
+<p>          title: track.title,</p>
+<p>          artist: track.artist,</p>
+<p>          album: track.album,</p>
+<p>          file: track.file,</p>
+<p>          coverBlob: track.coverBlob,</p>
+<p>          lyrics: track.lyrics,</p>
+<p>          importedAt: track.importedAt</p>
+<p>        });</p>
+<p><br></p>
+<p>        setStatus(&quot;Låttexten har importerats och sparats.&quot;);</p>
+<p>      } catch (error) {</p>
+<p>        console.error(error);</p>
+<p>        setStatus(&quot;Låttexten är laddad men kunde inte sparas permanent.&quot;);</p>
+<p>      }</p>
+<p>    } else {</p>
+<p>      setStatus(&quot;Låttexten är laddad för den här sessionen.&quot;);</p>
+<p>    }</p>
+<p><br></p>
+<p>  } catch (error) {</p>
+<p>    console.error(error);</p>
+<p>    setStatus(&quot;Kunde inte läsa låttextfilen.&quot;);</p>
+<p>  }</p>
+<p>});</p>
+<p><br></p>
+<p>/* =========================================</p>
+<p>   STARTA SPELAREN</p>
+<p>========================================= */</p>
+<p><br></p>
+<p>createEqualizer();</p>
+<p><br></p>
+<p>openDatabase().then((success) =&gt; {</p>
+<p>  if (!success) {</p>
+<p>    setStatus(&quot;Spelaren är igång, men permanent lagring är inte tillgänglig.&quot;);</p>
+<p>  }</p>
+<p>});</p>
+<p><br></p>
+<p>&lt;/script&gt;</p>
+<p><br></p>
+<p>&lt;/body&gt;</p>
+<p>&lt;/html&gt;</p>
+<p><br></p>
+</body>
+</html>
